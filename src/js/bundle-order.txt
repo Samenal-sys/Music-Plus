@@ -1,0 +1,32 @@
+# Modules concatenated into js/bind.js at build time, in load order.
+# Lazy-loaded modules (music.js, dialog.js, player_view.js, metadata parsers,
+# album_art.js, remote_controls.js, communications.js) are intentionally NOT listed.
+js/metadata/formats.js
+js/metadata/core.js
+js/utils.js
+js/navigator.js
+js/softkey.js
+js/db.js
+js/option_menu.js
+js/ui/title_bar.js
+js/ui/tab_bar.js
+js/ui/views/mode_manager.js
+js/ui/views/list_view.js
+js/ui/views/subList_view.js
+js/ui/views/search_view.js
+js/musicplus/cache.js
+js/musicplus/settings.js
+js/musicplus/lyrics.js
+js/musicplus/youtubei.shim.js
+js/musicplus/youtubei.browser.js
+js/musicplus/ytm_provider.js
+js/musicplus/youtube.js
+js/musicplus/settings_view.js
+js/ui/views/mainlist_view.js
+js/icecast/preLoad.js
+js/icecast/icecast.js
+js/icecast/icecast_player_view.js
+js/icecast/icecast_overlay.js
+js/icecast/icecast_view.js
+js/icecast/favorites_view.js
+js/icecast/about_icecast_view.js

@@ -1,0 +1,48 @@
+{
+  "name": "Music+",
+  "id": "MusicPlus",
+  "short_name": "Music+",
+  "lang": "en-US",
+  "description": "An openly AI-modified version of the stock music app. Ad-free, privacy-focused, with offline metadata and lyrics caching.",
+  "icons": [
+    { "src": "/style/icons/music_56.png", "sizes": "56x56", "type": "image/png" },
+    { "src": "/style/icons/music_112.png", "sizes": "112x112", "type": "image/png" },
+    { "src": "/style/icons/music_560.png", "sizes": "560x560", "type": "image/png" }
+  ],
+  "orientation": "natural",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "b2g_features": {
+    "version": "1.0.0",
+    "origin": "musicplus",
+    "core": true,
+    "developer": { "name": "Music+ contributors" },
+    "focus_color": "#d1247c",
+    "chrome": { "statusbar": "overlap" },
+    "permissions": {
+      "device-storage:music": { "access": "readwrite" },
+      "device-storage:pictures": { "access": "readwrite" },
+      "device-storage:sdcard": { "access": "readwrite" },
+      "systemXHR": {},
+      "desktop-notifications": {},
+      "bluetooth-privileged": {},
+      "feature-detection": {},
+      "audio-channel-content": {},
+      "volumemanager": {},
+      "wifi-manage": {},
+      "donglemanager": {}
+    },
+    "serviceworker": { "script_url": "sw.js" },
+    "activities": {
+      "pick": {
+        "filters": { "type": ["audio/*", "audio/mpeg", "audio/ogg", "audio/mp4", "audio/flac", "dongle/audio"] },
+        "returnValue": true
+      },
+      "open": {
+        "filters": { "type": ["audio/mpeg", "audio/ogg", "audio/mp4", "audio/amr", "audio/amr-wb", "audio/flac", "audio/x-wav", "audio/wav", "audio/aac", "audio/x-midi"] },
+        "returnValue": true
+      }
+    },
+    "messages": ["media-button"]
+  }
+}

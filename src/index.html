@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+  <head>
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="theme-color" content="rgb(255, 255, 255)">
+    <title>Music+</title>
+    <link rel="stylesheet" type="text/css" href="style/main.css">
+    <link rel="stylesheet" type="text/css" href="style/musicplus.css">
+
+    <meta name="defaultLanguage" content="en-US">
+    <meta name="availableLanguages" content="__AVAILABLE_LANGUAGES__">
+    <link href="/locales-obj/{locale}.json" rel="localization">
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/l10n/l10n.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/common/lazy_loader.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/media/mediadb.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/blob/blobview.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/storage/async_storage.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/media/image_utils.js"></script>
+
+    <script defer="" type="text/javascript" src="http://shared.localhost/elements/gaia_tabs/gaia_tabs.js"></script>
+
+    <script defer="" type="text/javascript" src="js/bind.js"></script>
+    <meta name="appVersion" content="1.0.0">
+  </head>
+
+  <body role="application" class="theme-media list-mode">
+    <header id="title">
+      <h1 id="title-text" data-l10n-id="music" role="heading">Music+</h1>
+    </header>
+
+    <section role="region" id="main-view">
+      <div id="mainview-image">
+        <img src="./style/images/img-music.png" id="image">
+      </div>
+      <div id="mainview-list" tabindex="-1">
+        <li class="list-item focusable" id="local-music" tabindex="-1" data-index="0">
+          <div class="icon">
+            <span data-icon="music"></span>
+          </div>
+          <a>
+            <bdi class="list-mainlist-title p-pri" data-l10n-id="local-music">Local Music</bdi>
+          </a>
+        </li>
+        <li class="list-item focusable" id="youtube-music" tabindex="-1" data-index="1">
+          <div class="icon">
+            <span data-icon="music"></span>
+          </div>
+          <a><bdi class="list-mainlist-title p-pri">YouTube Music</bdi></a>
+        </li>
+        <li class="list-item focusable" id="musicplus-settings" tabindex="-1" data-index="2">
+          <div class="icon">
+            <span data-icon="settings"></span>
+          </div>
+          <a><bdi class="list-mainlist-title p-pri">Settings</bdi></a>
+        </li>
+      </div>
+    </section>
+    <section role="region" id="region-views" class="hidden">
+      <gaia-tabs id="tabs" class="h3" underline="child" selected="0" position="top">
+        <a slot="tab" id="tabs-playlists"><span data-l10n-id="playlists">Playlist</span></a>
+        <a slot="tab" id="tabs-artists"><span data-l10n-id="artists">Artists</span></a>
+        <a slot="tab" id="tabs-albums"><span data-l10n-id="albums">Albums</span></a>
+        <a slot="tab" id="tabs-songs"><span data-l10n-id="songs">Songs</span></a>
+      </gaia-tabs>
+
+      <div id="views">
+        <div class="view tabs-playlists" id="views-list" tabindex="-1">
+          <div id="views-list-search">
+            <input id="views-list-search-input" class="p-pri focusable" data-l10n-id="search-music" maxlength="100" x-inputmode="verbatim" aria-hidden="true" type="search" placeholder="Search">
+          </div>
+          <div id="list-search" class="hidden">
+            <div id="views-search-no-result" class="search-category hidden">
+              <p id="search-no-result" data-l10n-id="search-no-result">No tracks found, try searching with a different keyword.</p>
+            </div>
+            <div id="views-search-list" class="search-category hidden">
+              <div class="sub-header p-sec" skin="dark">
+                <span id="search-list-option" data-l10n-id="search-artists">Artists</span>
+                  (<span id="search-list-count" class="search-result-count"></span>)
+              </div>
+              <div id="list-search-results" class="search-results" role="listbox">
+              </div>
+            </div>
+          </div>
+          <div id="views-list-anchor" role="listbox">
+          </div>
+        </div>
+        <div id="views-sublist" class="view hidden" tabindex="-1">
+          <div id="views-sublist-search" class="hidden">
+            <input id="views-sublist-search-input" class="focusable p-pri" data-l10n-id="search-music" x-inputmode="verbatim" maxlength="100" type="search" aria-hidden="true" placeholder="Search">
+          </div>
+          <div id="views-sublist-create-playlist" class="hidden">
+            <label id="name-label" class="p-pri" data-l10n-id="name-label" for="views-sublist-create-playlist-input">Name</label>
+            <input id="views-sublist-create-playlist-input" class="focusable p-pri" x-inputmode="verbatim" maxlength="40" type="text" aria-labelledby="title-text name-label">
+          </div>
+          <div id="sublist-search" class="hidden">
+            <div id="sublist-views-search-no-result" class="search-category hidden">
+              <p id="search-no-result" data-l10n-id="search-no-result">No tracks found, try searching with a different keyword.</p>
+            </div>
+            <div id="sublist-views-search-result" class="search-category hidden">
+              <div class="sub-header p-sec" skin="dark">
+                <span data-l10n-id="search-titles">Tracks</span>
+                (<span id="search-sublist-count" class="search-result-count"></span>)
+              </div>
+              <div id="sublist-search-results" class="search-results" role="listbox"></div>
+            </div>
+          </div>
+          <div id="views-scrollable-sublist-anchor">
+            <div id="views-sublist-anchor" class="hidden" role="listbox"></div>
+            <div id="views-sublist-list-anchor" class="hidden" role="listbox"></div>
+            <div id="views-no-my-playlists" class="hidden">
+              <p id="no-my-playlists" data-l10n-id="no-my-playlists" role="menuitem" aria-labelledby="title-text no-my-playlists">You haven't created any playlists yet.</p>
+            </div>
+            <div id="views-no-songs-added" class="hidden">
+              <p id="no-songs-added" data-l10n-id="no-songs-added" role="menuitem" aria-labelledby="title-text no-songs-added">You haven't added any songs to this playlist yet.</p>
+            </div>
+            <div id="views-no-most-played" class="hidden">
+              <p id="no-played-songs" data-l10n-id="no-played-songs" role="menuitem" aria-labelledby="title-text no-played-songs">You haven't played any songs yet.</p>
+            </div>
+            <div id="views-no-recently-added" class="hidden">
+              <p id="no-recently-added" data-l10n-id="no-recently-added" role="menuitem" aria-labelledby="title-text no-recently-added">No new songs added recently.</p>
+            </div>
+          </div>
+        </div>
+        <div id="views-player" class="view hidden" tabindex="-1">
+          <div id="player-readout"></div>
+          <div id="player-cover">
+            <div id="player-cover-image"></div>
+          </div>
+          <div id="player-seek">
+            <div id="player-cover-caption">
+              <div id="player-cover-name"><bdi data-l10n-id="songName">Song name</bdi></div>
+              <div id="player-cover-artist" class="p-pri"><bdi data-l10n-id="songArtist">Song artist</bdi></div>
+              <div id="player-cover-album" class="p-sec"><bdi data-l10n-id="songAlbum">Song album</bdi></div>
+            </div>
+
+            <div id="player-seek-bar">
+              <progress id="player-seek-bar-progress" value="0" aria-hidden="true"></progress>
+            </div>
+            <div id="player-cover-buttons">
+              <span id="player-seek-elapsed" class="p-thi" dir="ltr">00:00</span>
+              <button id="player-album-shuffle" class="player-cover-button" data-icon="shuffle" aria-pressed="true"></button>
+              <button id="player-album-repeat" class="player-cover-button" data-icon="repeat"></button>
+              <span id="player-seek-remaining" class="p-thi" dir="ltr">00:00</span>
+            </div>
+          </div>
+          <audio id="player-audio" class="hidden"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section role="region" id="i-region-views" class="hidden">
+      <div id="i-views">
+        <div id="i-views-list" tabindex="-1">
+          <div id="i-views-list-search">
+            <input id="i-views-list-search-input" class="p-pri focusable" data-l10n-id="search-music" maxlength="100" x-inputmode="verbatim" aria-hidden="true" type="search" placeholder="Search">
+          </div>
+          <div id="i-views-list-favorites" data-type="favorite" class="focusable" tabindex="-1">
+            <span data-l10n-id="icecast-favorites">Favorites</span>
+            <i data-icon="star-full"></i>
+          </div>
+          <div id="i-views-list-anchor" role="listbox">
+          </div>
+        </div>
+        <div id="i-views-player" class="view hidden" tabindex="-1">
+          <div id="i-player-cover">
+            <div id="i-player-cover-image"></div>
+          </div>
+          <div id="i-player-seek">
+            <div id="i-player-cover-caption">
+              <div id="i-player-cover-name"><bdi></bdi></div>
+              <div id="i-player-cover-artist" class="p-pri"><bdi></bdi></div>
+              <div id="i-player-cover-album" class="p-sec"><bdi></bdi></div>
+            </div>
+
+            <div id="i-player-seek-bar">
+              <progress id="i-player-seek-bar-progress" value="0" aria-hidden="true"></progress>
+            </div>
+          </div>
+          <audio id="i-player-audio" class="hidden"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section role="region" id="icecast-favorites-view" class="hidden" tabindex="-1">
+      <div id="icecast-favorites-content">
+        <div id="icecast-favorites-list"></div>
+        <div id="icecast-favorites-empty">
+          <img class="icecast-favorites-empty-image" src="style/images/no-radio.png">
+          <span class="icecast-favorites-empty-subtitle" data-l10n-id="no-favorites">No favorite stations</span></div>
+      </div>
+    </section>
+    <section role="region" id="about-icecast-views" class="hidden" tabindex="-1">
+      <div id="about-icecast" data-l10n-id="about-icecast-content">This Icecast Radio channel helps you find internet radio stations and other live streams using the Icecast Streaming Server, by referring to <a>https://dir.xiph.org/</a>. Music+ does not host any stations. The streams are hosted by third-party stream owners.</div>
+    </section>
+
+    <section role="region" id="musicplus-youtube-view" class="hidden" tabindex="-1">
+      <div id="musicplus-youtube-content">
+        <div id="musicplus-youtube-search">
+          <input id="musicplus-youtube-query" class="p-pri focusable" type="search" maxlength="100" placeholder="Search songs, albums, artists" aria-label="Search songs, albums, artists">
+          <span class="musicplus-search-icon" data-icon="search" aria-hidden="true"></span>
+        </div>
+        <p id="musicplus-youtube-status" class="p-sec" role="status">Songs · Albums · Artists</p>
+        <div id="musicplus-youtube-empty" class="musicplus-youtube-empty hidden" aria-live="polite">
+          <div class="musicplus-youtube-empty-mark" aria-hidden="true"><span data-icon="music"></span></div>
+          <bdi id="musicplus-youtube-empty-title">Find something to listen to</bdi>
+          <small id="musicplus-youtube-empty-hint">Search songs, albums, and artists. Downloads appear in Local Music.</small>
+        </div>
+        <div id="musicplus-youtube-results" role="listbox"></div>
+        <input id="musicplus-csv-file" class="musicplus-csv-file" type="file" accept=".csv,text/csv,text/plain" aria-label="Import a CSV of YouTube URLs">
+      </div>
+    </section>
+
+    <section role="region" id="musicplus-settings-view" class="hidden" tabindex="-1">
+      <div id="musicplus-settings-content">
+        <div class="musicplus-settings-heading">Downloads</div>
+        <div id="musicplus-storage-setting" class="musicplus-setting-row focusable" tabindex="-1" role="menuitem">
+          <div class="musicplus-setting-copy">
+            <bdi class="musicplus-setting-title">Download location</bdi>
+            <small class="musicplus-setting-detail">Choose where new songs are saved.</small>
+          </div>
+          <bdi id="musicplus-storage-value" class="musicplus-setting-value">Phone storage</bdi>
+        </div>
+        <div id="musicplus-notify-setting" class="musicplus-setting-row focusable" tabindex="-1" role="menuitem">
+          <div class="musicplus-setting-copy">
+            <bdi class="musicplus-setting-title">Download complete notifications</bdi>
+            <small class="musicplus-setting-detail">Show a notification when downloads finish.</small>
+          </div>
+          <bdi id="musicplus-notify-value" class="musicplus-setting-value">On</bdi>
+        </div>
+        <div id="musicplus-rescan-library" class="musicplus-setting-row focusable" tabindex="-1" role="menuitem">
+          <div class="musicplus-setting-copy">
+            <bdi class="musicplus-setting-title">Refresh Local Music</bdi>
+            <small id="musicplus-rescan-detail" class="musicplus-setting-detail">Scan for downloaded songs.</small>
+          </div>
+          <bdi class="musicplus-setting-value">Scan</bdi>
+        </div>
+        <div class="musicplus-settings-heading">Offline data</div>
+        <div id="musicplus-cache-setting" class="musicplus-setting-row">
+          <div class="musicplus-setting-copy">
+            <bdi class="musicplus-setting-title">Saved song details and lyrics</bdi>
+            <small class="musicplus-setting-detail">Kept for songs you download.</small>
+          </div>
+        </div>
+        <div id="musicplus-clear-cache" class="musicplus-setting-row focusable" tabindex="-1" role="menuitem">
+          <div class="musicplus-setting-copy">
+            <bdi class="musicplus-setting-title">Clear saved details and lyrics</bdi>
+            <small id="musicplus-clear-detail" class="musicplus-setting-detail">Downloaded audio files are kept.</small>
+          </div>
+          <bdi class="musicplus-setting-value">Clear</bdi>
+        </div>
+        <div class="musicplus-settings-heading">About</div>
+        <p class="musicplus-privacy-note">Music+ is ad-free. Searches go to YouTube Music; lyrics are requested from LRCLIB.</p>
+      </div>
+    </section>
+
+    <section role="region" id="musicplus-lyrics-view" class="hidden" tabindex="-1">
+      <div id="musicplus-lyrics-content">
+        <div id="musicplus-lyrics-title" class="sub-header p-sec">Lyrics</div>
+        <div id="musicplus-lyrics-text" class="p-pri" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section role="region" id="overlay" class="hidden" tabindex="-1">
+      <div id="overlay-content">
+        <p id="overlay-text" class="ul"></p>
+      </div>
+    </section>
+
+    <div class="option-menu-container hidden" tabindex="-1">
+      <div class="option-menu">
+        <div id="option-menu-header" class="header h1" data-l10n-id="options">Options</div>
+        <div class="content p-ul"></div>
+      </div>
+    </div>
+
+    <div class="dialog-container hidden" role="dialog" tabindex="-1">
+      <div class="dialog">
+        <div id="dialog-header" class="header h1" data-l10n-id="confirmation-title" role="heading" aria-labelledby="dialog-content">Confirmation</div>
+        <div id="dialog-content" class="content p-pri"></div>
+        <div id="dialog-content-second" class="content second-content p-pri"></div>
+      </div>
+    </div>
+
+    <div id="icecast-overlay" class="hidden" role="region" tabindex="-1">
+      <div class="icecast-overlay-content">
+        <div class="icecast-overlay-loading-bar"></div>
+        <div class="icecast-overlay-title"></div>
+        <img class="icecast-overlay-image">
+        <label class="icecast-overlay-subtitle"></label>
+        <p class="icecast-overlay-text"></p>
+      </div>
+    </div>
+
+    <form class="skbar none-paddings visible focused" data-type="action" id="softkeyPanel">
+      <div><button id="software-keys-left" class="sk-button" data-position="left"></button></div>
+      <div><button id="software-keys-center" class="sk-button" data-position="center"></button></div>
+      <div><button id="software-keys-right" class="sk-button" data-position="right"></button></div>
+    </form>
+  </body>
+
+</html>

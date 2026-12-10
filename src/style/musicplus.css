@@ -1,0 +1,513 @@
+#main-view #mainview-image {
+  height: 10rem;
+}
+
+#mainview-list {
+  height: calc(100% - 10rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#musicplus-youtube-view,
+#musicplus-settings-view,
+#musicplus-lyrics-view {
+  position: absolute;
+  top: var(--statusbar-height, 2.4rem);
+  right: 0;
+  bottom: var(--softkeybar-height, 3rem);
+  left: 0;
+  overflow: hidden;
+  background: var(--color-gs00, #fff);
+  color: var(--color-gs90, #323232);
+  z-index: 10;
+}
+
+#musicplus-youtube-content,
+#musicplus-settings-content,
+#musicplus-lyrics-content {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#musicplus-lyrics-content {
+  padding: 0.5rem 1rem;
+}
+
+#musicplus-youtube-search {
+  position: relative;
+  display: flex;
+  height: 4.2rem;
+  padding: 0 1.3rem;
+  align-items: center;
+  border-bottom: 0.1rem solid var(--color-gs45, #aaa);
+}
+
+#musicplus-youtube-query {
+  width: 100%;
+  height: 100%;
+  padding: 0 3rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-gs90, #323232);
+  font-size: 1.7rem;
+}
+
+#musicplus-youtube-query:focus {
+  border: 0;
+  background: transparent;
+}
+
+.musicplus-search-icon {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 2.2rem;
+  pointer-events: none;
+}
+
+.musicplus-csv-file {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+#musicplus-youtube-status {
+  min-height: 2.2rem;
+  padding: 0.25rem 1.2rem 0.3rem;
+  overflow: hidden;
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1.25rem;
+  line-height: 1.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicplus-youtube-empty {
+  display: flex;
+  min-height: 12rem;
+  padding: 1.4rem 1.8rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.musicplus-youtube-empty.hidden {
+  display: none;
+}
+
+.musicplus-youtube-empty-mark {
+  display: flex;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-bottom: 0.7rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(230, 0, 96, 0.1);
+  color: var(--highlight-color, #e60060);
+  font-size: 2.8rem;
+}
+
+.musicplus-youtube-empty-mark [data-icon] {
+  color: var(--highlight-color, #e60060);
+  font-size: 2.8rem;
+}
+
+#musicplus-youtube-empty-title {
+  color: var(--color-gs90, #323232);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+#musicplus-youtube-empty-hint {
+  margin-top: 0.35rem;
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1.25rem;
+  line-height: 1.6rem;
+}
+
+.musicplus-privacy-note {
+  padding: 0.8rem 1rem;
+  color: var(--color-gs90, #323232);
+}
+
+#musicplus-youtube-results .youtube-result {
+  background: var(--color-gs00, #fff);
+  height: auto;
+  min-height: 5.8rem;
+  padding: 0.35rem 0;
+  border-bottom: 0.1rem solid var(--color-gs20, #e6e6e6);
+}
+
+#musicplus-youtube-results .youtube-result:focus {
+  background: var(--highlight-color, #e60060);
+  color: #fff;
+}
+
+#musicplus-youtube-results .youtube-result a {
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  margin: 0 0.8rem;
+}
+
+#musicplus-youtube-results .youtube-result-art {
+  display: flex;
+  flex: 0 0 4.6rem;
+  width: 4.6rem;
+  height: 4.6rem;
+  margin-right: 0.8rem;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  background: var(--color-gs20, #e6e6e6);
+  color: var(--highlight-color, #e60060);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+#musicplus-youtube-results .youtube-result-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#musicplus-youtube-results .youtube-result-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#musicplus-youtube-results .youtube-result-title {
+  display: block;
+  width: 100%;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 2.1rem;
+}
+
+#musicplus-youtube-results .youtube-result-detail {
+  display: block;
+  width: 100%;
+  font-size: 1.3rem;
+  line-height: 1.7rem;
+}
+
+#musicplus-youtube-results .youtube-result-meta {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 3.8rem;
+  margin-left: 0.5rem;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#musicplus-youtube-results .youtube-result-type {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--color-gs20, #e6e6e6);
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1rem;
+  line-height: 1.4rem;
+  text-transform: uppercase;
+}
+
+#musicplus-youtube-results .youtube-result-duration {
+  margin-top: 0.25rem;
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1.2rem;
+}
+
+#musicplus-youtube-results .youtube-result:focus .youtube-result-art {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+#musicplus-youtube-results .youtube-result:focus .youtube-result-type {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+#musicplus-youtube-results .youtube-result:focus .youtube-result-duration {
+  color: #fff;
+}
+
+#musicplus-youtube-results .list-main-title,
+#musicplus-youtube-results .list-sub-title {
+  color: var(--color-gs90, #323232);
+}
+
+#musicplus-youtube-results .youtube-result:focus .list-main-title,
+#musicplus-youtube-results .youtube-result:focus .list-sub-title {
+  color: #fff;
+}
+
+#musicplus-settings-content {
+  padding: 0.4rem 0 1rem;
+}
+
+.musicplus-settings-heading {
+  display: flex;
+  height: 2.8rem;
+  padding: 0 1.4rem;
+  align-items: center;
+  background: var(--color-gs10, #f4f4f4);
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+}
+
+.musicplus-setting-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 6.2rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--color-gs00, #fff);
+  color: var(--color-gs90, #323232);
+  border-bottom: 0.1rem solid var(--color-gs20, #e6e6e6);
+}
+
+.musicplus-setting-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.musicplus-setting-title {
+  display: block;
+  color: var(--color-gs90, #323232);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 2rem;
+}
+
+.musicplus-setting-detail {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1.25rem;
+  line-height: 1.55rem;
+}
+
+.musicplus-setting-value {
+  max-width: 5.8rem;
+  margin-left: 0.6rem;
+  overflow: hidden;
+  color: var(--highlight-color, #e60060);
+  font-size: 1.1rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicplus-setting-row:focus {
+  background: var(--highlight-color, #e60060);
+  color: #fff;
+}
+
+.musicplus-setting-row:focus .musicplus-setting-title,
+.musicplus-setting-row:focus .musicplus-setting-detail,
+.musicplus-setting-row:focus .musicplus-setting-value {
+  color: #fff;
+}
+
+.musicplus-setting-row.disabled {
+  opacity: 0.55;
+}
+
+.musicplus-privacy-note {
+  padding: 1rem 1.2rem;
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1.25rem;
+  line-height: 1.7rem;
+}
+
+#musicplus-lyrics-text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  padding: 1rem;
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+#musicplus-lyrics-title {
+  padding: 1rem;
+}
+
+#musicplus-lyrics-text {
+  height: calc(100% - 3.8rem);
+  overflow-y: auto;
+  padding: 1.2rem 1rem 3rem;
+  text-align: center;
+  white-space: normal;
+}
+
+.musicplus-lyric-line {
+  min-height: 3.3rem;
+  padding: 0.7rem 0.3rem;
+  color: var(--color-gs60, #777);
+  font-size: 1.7rem;
+  line-height: 2.1rem;
+  transition: color 120ms ease, transform 120ms ease;
+}
+
+.musicplus-lyric-line.active {
+  color: var(--highlight-color, #d1247c);
+  font-size: 2rem;
+  font-weight: 700;
+  transform: scale(1.02);
+}
+
+.musicplus-lyric-plain {
+  color: var(--color-gs90, #323232);
+  text-align: left;
+}
+
+.musicplus-artist-hero {
+  position: relative;
+  height: 11.5rem;
+  margin-bottom: 0.2rem;
+  overflow: hidden;
+  background: #222;
+}
+
+.musicplus-artist-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.musicplus-artist-hero-shade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.32) 45%, rgba(0, 0, 0, 0.86) 100%);
+}
+
+.musicplus-artist-hero-info {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.7rem;
+  left: 1rem;
+  color: #fff;
+}
+
+.musicplus-artist-hero-title {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 2.4rem;
+  text-shadow: 0 0.1rem 0.35rem rgba(0, 0, 0, 0.75);
+}
+
+.musicplus-artist-hero-subtitle {
+  display: block;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.2rem;
+  line-height: 1.6rem;
+}
+
+.musicplus-artist-section {
+  padding: 0.25rem 0 0.55rem;
+}
+
+.musicplus-artist-section-title {
+  margin: 0;
+  padding: 0.45rem 1rem 0.3rem;
+  color: var(--color-gs90, #323232);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.8rem;
+}
+
+.musicplus-artist-row {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.2rem 0.8rem 0.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+.musicplus-artist-card {
+  flex: 0 0 10rem;
+  width: 10rem;
+  padding: 0.4rem;
+  overflow: hidden;
+  border: 0.1rem solid var(--color-gs20, #e6e6e6);
+  border-radius: 0;
+  background: var(--color-gs10, #f4f4f4);
+}
+
+.musicplus-artist-card:focus {
+  border-color: var(--highlight-color, #e60060);
+  background: var(--highlight-color, #e60060);
+  color: #fff;
+}
+
+.musicplus-artist-card-art {
+  display: flex;
+  width: 100%;
+  height: 8.4rem;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  background: var(--color-gs20, #e6e6e6);
+  color: var(--highlight-color, #e60060);
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.musicplus-artist-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.musicplus-artist-card-title {
+  display: block;
+  max-height: 3rem;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  color: var(--color-gs90, #323232);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.musicplus-artist-card-detail {
+  display: block;
+  max-height: 2.6rem;
+  overflow: hidden;
+  color: var(--color-gs70, #6b6b6b);
+  font-size: 1.1rem;
+  line-height: 1.3rem;
+}
+
+.musicplus-artist-card:focus .musicplus-artist-card-title,
+.musicplus-artist-card:focus .musicplus-artist-card-detail {
+  color: #fff;
+}

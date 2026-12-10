@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+  <head>
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="theme-color" content="">
+    <title>Music+</title>
+    <meta name="defaultLanguage" content="en-US">
+    <meta name="availableLanguages" content="__AVAILABLE_LANGUAGES__">
+    <link href="/locales-obj/{locale}.json" rel="localization">
+
+    <link rel="stylesheet" type="text/css" href="style/main.css">
+    <link rel="stylesheet" type="text/css" href="style/musicplus.css">
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/common/lazy_loader.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/utils/blob/blobview.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/session/task_scheduler.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/session/lib_session.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/session/device_capability/device_capability.js"></script>
+    <script defer="" type="text/javascript" src="http://shared.localhost/js/session/audio_volume_manager/audio_volume_manager.js"></script>
+    <script type="text/javascript" src="http://shared.localhost/js/utils/l10n/l10n.js"></script>
+    <script type="text/javascript" src="http://shared.localhost/js/utils/device_storage/get_storage_if_available.js"></script>
+    <script type="text/javascript" src="http://shared.localhost/js/utils/device_storage/get_unused_filename.js"></script>
+    <script type="text/javascript" defer="" src="http://shared.localhost/js/utils/common/mime_mapper.js"></script>
+    <script type="text/javascript" defer="" src="http://shared.localhost/js/utils/storage/async_storage.js"></script>
+    <script type="text/javascript" defer="" src="http://shared.localhost/js/utils/media/image_utils.js"></script>
+
+    <script type="text/javascript" defer="" src="http://shared.localhost/js/utils/components/component_utils.js"></script>
+    <script type="text/javascript" defer="" src="http://shared.localhost/js/utils/toaster/toaster.js"></script>
+
+    <script type="text/javascript" src="js/metadata/formats.js"></script>
+    <script type="text/javascript" src="js/metadata/core.js"></script>
+    <script type="text/javascript" defer="" src="js/metadata/album_art.js"></script>
+    <script type="text/javascript" defer="" src="js/utils.js"></script>
+    <script type="text/javascript" defer="" src="js/navigator.js"></script>
+    <script type="text/javascript" defer="" src="js/softkey.js"></script>
+    <script type="text/javascript" defer="" src="js/option_menu.js"></script>
+    <script type="text/javascript" defer="" src="js/dialog.js"></script>
+    <script type="text/javascript" defer="" src="js/ui/views/player_view.js"></script>
+    <script type="text/javascript" defer="" src="js/ui/views/mode_manager.js"></script>
+    <script type="text/javascript" defer="" src="js/open.js"></script>
+<meta name="appVersion" content="1.0.0"></head>
+
+  <body role="application" class="theme-media player-mode">
+    <section id="title" role="region" class="skin-dark">
+      <header id="header">
+        <h1 id="title-text"></h1>
+      </header>
+      <div id="views">
+        <div id="views-player" class="view open-mode" tabindex="-1">
+          <div id="player-readout"></div>
+          <div id="player-cover">
+            <div id="player-cover-image"></div>
+          </div>
+          <div id="player-seek">
+            <div id="player-cover-caption">
+              <div id="player-cover-name"><bdi data-l10n-id="songName">Song name</bdi></div>
+              <div id="player-cover-artist" class="p-pri"><bdi data-l10n-id="songArtist">Song artist</bdi></div>
+              <div id="player-cover-album" class="p-sec"><bdi data-l10n-id="songAlbum">Song album</bdi></div>
+            </div>
+            <div id="player-seek-bar">
+              <progress id="player-seek-bar-progress" value="0" aria-hidden="true"></progress>
+            </div>
+            <div id="player-cover-buttons">
+              <span id="player-seek-elapsed" class="p-thi" dir="ltr">00:00</span>
+              <button id="player-album-repeat" class="player-cover-button repeat-list" data-icon="repeat" disabled="" hidden=""></button>
+              <button id="player-album-shuffle" class="player-cover-button shuffle-on" data-icon="shuffle" disabled="" hidden=""></button>
+              <span id="player-seek-remaining" class="p-thi" dir="ltr">00:00</span>
+            </div>
+          </div>
+          <audio id="player-audio" class="hidden"></audio>
+        </div>
+        <section id="banner" role="status" hidden="">
+          <p id="message"></p>
+        </section>
+      </div>
+    </section>
+    <div class="option-menu-container hidden" tabindex="-1">
+      <div class="option-menu">
+        <div id="option-menu-header" class="header h1" data-l10n-id="options">Options</div>
+        <div class="content p-ul"></div>
+      </div>
+    </div>
+    <div class="dialog-container hidden" tabindex="-1">
+      <div role="heading" class="dialog">
+        <div id="dialog-header" class="header h1" data-l10n-id="confirmation-title" role="heading" aria-labelledby="dialog-content">Confirmation</div>
+        <div id="dialog-content" class="content p-pri"></div>
+        <div id="dialog-content-second" class="content second-content p-pri"></div>
+      </div>
+    </div>
+    <form class="skbar none-paddings visible focused" data-type="action" id="softkeyPanel">
+      <div><button id="software-keys-left" class="sk-button" data-position="left"></button></div>
+      <div><button id="software-keys-center" class="sk-button" data-position="center"></button></div>
+      <div><button id="software-keys-right" class="sk-button" data-position="right"></button></div>
+    </form>
+  </body>
+
+</html>
