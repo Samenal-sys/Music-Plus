@@ -32,6 +32,27 @@ run `./build.sh`; the packaged app is generated in `dist/`.
 - **KaiOS polish:** contextual softkeys, improved focus and back navigation,
   artist-page layout, download notifications, and an updated app icon.
 
+## Builds
+
+The default build is Music+:
+
+```sh
+./build.sh
+```
+
+Two variants can be produced from the same source; both use the `MusicPlus` app
+id, so install one at a time:
+
+```sh
+VARIANT=music ./build.sh dist-music        # "Music" name with the stock icon
+VARIANT=musicplus ./build.sh dist-musicplus # "Music+" name and icon
+```
+
+The GitHub Actions workflow builds both, packages them as `Music.zip` and
+`MusicPlus.zip`, uploads them as workflow artifacts, and publishes them to a
+GitHub release. Pushes to `main` update the `latest` release; tags such as
+`v1.0.0` create a versioned release.
+
 ## YouTube Music integration
 
 YouTube Music search, artist/album browsing, and audio download are provided
